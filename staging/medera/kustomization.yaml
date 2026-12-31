@@ -8,9 +8,9 @@ patches:
   - target: { kind: HTTPRoute, name: medera }
     patch: |
       - { op: replace, path: /spec/hostnames, value: ["medera.stage.rsmrtk-camp.online"] }
-  - target: { kind: HorizontalPodAutoscaler, name: frontend }
+  - target: { kind: CronJob, name: dr-canary }
     patch: |
-      - { op: replace, path: /spec/minReplicas, value: 1 }
+      - { op: replace, path: /spec/schedule, value: "*/15 * * * *" }
   - target: { kind: PhysicalBackup, name: medera-db }
     patch: |
       - { op: replace, path: /spec/maxRetention, value: 24h }
