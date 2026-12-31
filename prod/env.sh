@@ -1,6 +1,6 @@
 # shellcheck shell=bash disable=SC2034
 # Environment variables for prod. No secrets here: they live in the cluster's OpenBao.
-CLUSTER=medera-prod
+CLUSTER=medera
 DOMAIN=rsmrtk-camp.online
 BRANCH=master
 TITLE="Medera"
