@@ -1,0 +1,12 @@
+# Admission policies from medera-infra by commit SHA. The trusted signer is the staging branch of medera-workflow:
+# images are tried here before they are signed for prod.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - https://github.com/rsmrtk/medera-infra//platform/kyverno/policies?ref=54dba36041e192fb4364bda58b3cc7958743a00d
+patches:
+  - target: { kind: ImageValidatingPolicy, name: verify-signatures }
+    patch: |
+      - op: replace
+        path: /spec/attestors/0/cosign/keyless/identities/0/subject
+        value: https://github.com/rsmrtk/medera-workflow/.github/workflows/images.yml@refs/heads/staging

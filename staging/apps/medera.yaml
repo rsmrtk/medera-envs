@@ -1,0 +1,20 @@
+# Staging: every merge into the branch is deployed and manual changes are reverted (ADR-0010).
+# prune is on; the DB, volumes and backups carry Prune=false annotations in the application manifests.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: medera-staging
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: medera
+  source:
+    repoURL: https://github.com/rsmrtk/medera-envs.git
+    targetRevision: staging
+    path: staging/medera
+  destination: { server: https://kubernetes.default.svc, namespace: medera }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [PruneLast=true]
+    retry: { limit: 5, backoff: { duration: 30s, factor: 2, maxDuration: 5m } }

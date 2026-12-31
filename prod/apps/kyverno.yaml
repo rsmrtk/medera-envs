@@ -1,0 +1,27 @@
+# Argo CD manages the Kyverno installation after the bootstrap script creates it.
+# Chart from the Helm repository, values from medera-infra ($values). prune: false keeps CRDs and operator resources;
+# ServerSideApply adopts the existing Helm release and handles large CRDs.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kyverno
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: platform-infra
+  destination: { server: https://kubernetes.default.svc, namespace: kyverno }
+  sources:
+    - repoURL: https://kyverno.github.io/kyverno/
+      chart: kyverno
+      targetRevision: "3.10.0"
+      helm:
+        valueFiles:
+          - $values/platform/kyverno/values.yaml
+    - repoURL: https://github.com/rsmrtk/medera-infra.git
+      targetRevision: master
+      ref: values
+  syncPolicy:
+    automated: { selfHeal: true, prune: false }
+    syncOptions:
+      - ServerSideApply=true

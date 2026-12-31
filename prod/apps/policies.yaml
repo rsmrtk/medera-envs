@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: policies
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/rsmrtk/medera-envs.git
+    targetRevision: master
+    path: prod/policies
+  destination: { server: https://kubernetes.default.svc, namespace: kyverno }
+  # Stateless policies: prune and selfHeal are safe
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

@@ -1,0 +1,17 @@
+# Prod: manual sync (ADR-0010). The bootstrap script runs the first one; after that only a person does, in the UI or CLI.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: medera-prod
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: medera
+  source:
+    repoURL: https://github.com/rsmrtk/medera-envs.git
+    targetRevision: master
+    path: prod/medera
+  destination: { server: https://kubernetes.default.svc, namespace: medera }
+  syncPolicy:
+    syncOptions: [PruneLast=true]

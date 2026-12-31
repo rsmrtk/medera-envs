@@ -1,0 +1,10 @@
+# The application version for prod is the commit SHA below; change it with scripts/promote.sh.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: medera
+resources:
+  - https://github.com/rsmrtk/medera//deploy?ref=36816457517b161fec8b97cafa7dd7be481f8a7e
+patches:
+  - target: { kind: HTTPRoute, name: medera }
+    patch: |
+      - { op: replace, path: /spec/hostnames, value: ["medera.rsmrtk-camp.online"] }
