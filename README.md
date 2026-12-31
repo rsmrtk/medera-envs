@@ -24,4 +24,10 @@ git commit -am "Promote to prod" && git push
 # review the diff in Argo CD and sync medera-prod by hand
 ```
 
-Prod always gets the SHA that ran on staging. To roll back, revert the promotion commit and sync.
+Then bring the promotion commit back, otherwise the branches diverge and the next `--ff-only` fails:
+
+```sh
+git switch staging && git merge --ff-only master && git push
+```
+
+Prod always gets the SHA that ran on staging. To roll back, revert the promotion commit on `master`, sync, and bring the revert back to `staging` the same way.
