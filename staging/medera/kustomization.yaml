@@ -8,3 +8,6 @@ patches:
   - target: { kind: HTTPRoute, name: medera }
     patch: |
       - { op: replace, path: /spec/hostnames, value: ["medera.stage.rsmrtk-camp.online"] }
+  - target: { kind: HorizontalPodAutoscaler, name: frontend }
+    patch: |
+      - { op: replace, path: /spec/maxReplicas, value: 5 }
