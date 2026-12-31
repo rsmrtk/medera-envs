@@ -8,3 +8,19 @@ patches:
   - target: { kind: HTTPRoute, name: medera }
     patch: |
       - { op: replace, path: /spec/hostnames, value: ["medera.stage.rsmrtk-camp.online"] }
+  - target: { kind: HorizontalPodAutoscaler, name: frontend }
+    patch: |
+      - { op: replace, path: /spec/minReplicas, value: 1 }
+  - target: { kind: PhysicalBackup, name: medera-db }
+    patch: |
+      - { op: replace, path: /spec/maxRetention, value: 24h }
+  - target: { kind: BackendTrafficPolicy, name: medera-ratelimit }
+    patch: |
+      - { op: replace, path: /spec/rateLimit/local/rules/0/limit/requests, value: 40000 }
+  - target: { kind: HTTPRoute, name: medera }
+    patch: |
+      - { op: replace, path: /spec/rules/1/filters/1/responseHeaderModifier/set/0/value, value: "max-age=300" }
+      - { op: replace, path: /spec/rules/2/filters/0/responseHeaderModifier/set/0/value, value: "max-age=300" }
+  - target: { kind: NetworkPolicy, name: frontend }
+    patch: |
+      - { op: replace, path: /spec/ingress/0/from, value: [{ namespaceSelector: {} }] }
