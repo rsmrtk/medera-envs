@@ -3,7 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: medera
 resources:
-  - https://github.com/rsmrtk/medera//deploy?ref=1d0ee913af984d8ebf8cd4cbbf330e2806117878
+  - https://github.com/rsmrtk/medera//deploy?ref=e92b638e1db6d85dccdda6390c212f57d3b3c171
 patches:
   - target: { kind: HTTPRoute, name: medera }
     patch: |
