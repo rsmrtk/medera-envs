@@ -10,7 +10,7 @@ patches:
       - { op: replace, path: /spec/hostnames, value: ["medera.stage.rsmrtk-camp.online"] }
   - target: { kind: CronJob, name: dr-canary }
     patch: |
-      - { op: replace, path: /spec/schedule, value: "*/15 * * * *" }
+      - { op: replace, path: /spec/schedule, value: "*/5 * * * *" }
   - target: { kind: PhysicalBackup, name: medera-db }
     patch: |
       - { op: replace, path: /spec/maxRetention, value: 24h }
