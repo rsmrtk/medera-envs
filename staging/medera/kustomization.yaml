@@ -16,7 +16,7 @@ patches:
       - { op: replace, path: /spec/maxRetention, value: 24h }
   - target: { kind: BackendTrafficPolicy, name: medera-ratelimit }
     patch: |
-      - { op: replace, path: /spec/rateLimit/local/rules/0/limit/requests, value: 40000 }
+      - { op: replace, path: /spec/rateLimit/local/rules/0/limit/requests, value: 400 }
   - target: { kind: HTTPRoute, name: medera }
     patch: |
       - { op: replace, path: /spec/rules/1/filters/1/responseHeaderModifier/set/0/value, value: "max-age=300" }
